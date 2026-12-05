@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    # Standard library only. The tests run the real pipeline on a temporary git repository and ticket folder, with a stand-in program for the models.
+    # Not covered here: a pass with a real worker and reader, which needs a signed-in agent CLI.
+    # Python 3.9 runs on macOS only: the Ubuntu runner image no longer offers it.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-latest, python: "3.9"}
+          - {os: macos-latest, python: "3.13"}
+          - {os: ubuntu-latest, python: "3.13"}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest discover -s tests -v

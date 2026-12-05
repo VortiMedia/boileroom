@@ -1,0 +1,25 @@
+{
+  "tickets": ["python3", "{config_dir}/tickets.py", "ready", "{config_dir}/tickets"],
+  "claim": ["python3", "{config_dir}/tickets.py", "claim", "{config_dir}/tickets", "{ticket}"],
+  "close": ["python3", "{config_dir}/tickets.py", "close", "{config_dir}/tickets", "{ticket}", "{proof_output_file}"],
+  "block": ["python3", "{config_dir}/tickets.py", "block", "{config_dir}/tickets", "{ticket}", "{reason}"],
+  "worker": {
+    "model": "claude-sonnet-5-5",
+    "build": ["claude", "-p", "--model", "{model}", "--session-id", "{session}", "--dangerously-skip-permissions"],
+    "fix": ["claude", "-p", "--model", "{model}", "--resume", "{session}", "--dangerously-skip-permissions"]
+  },
+  "reader": {
+    "model": "claude-sonnet-5-5",
+    "command": ["claude", "-p", "--model", "{model}", "--tools", "", "--setting-sources", "", "--strict-mcp-config"]
+  },
+  "repositories": {
+    "app": {
+      "checkout": "{config_dir}/app",
+      "base": "main",
+      "live": "the released copy is the folder {config_dir}/live, and `python3 {config_dir}/live/greet.py` is what people run. The folder {config_dir}/app is the source checkout, not the live system.",
+      "check": ["sh", "check.sh"],
+      "land": ["git", "-C", "{checkout}", "merge", "--ff-only", "{branch}"],
+      "release": ["sh", "{config_dir}/release.sh"]
+    }
+  }
+}
