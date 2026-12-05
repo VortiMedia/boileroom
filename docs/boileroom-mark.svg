@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">boileroom</title>
+  <desc id="desc">boileroom wordmark with a symbol of a straight line of steps that ends in one ember square, the proof.</desc>
+  <rect width="1200" height="300" rx="24" fill="#F4F0E8"/>
+  <g transform="translate(72 66)">
+    <rect width="168" height="168" rx="12" fill="#242321"/>
+    <path d="M30 84h72" fill="none" stroke="#625E57" stroke-width="6"/>
+    <rect x="24" y="72" width="24" height="24" fill="#F4F0E8"/>
+    <rect x="60" y="72" width="24" height="24" fill="#F4F0E8"/>
+    <rect x="96" y="60" width="48" height="48" fill="#D85A2A"/>
+  </g>
+  <text x="286" y="138" fill="#242321" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="76" font-weight="700" letter-spacing="-3">BOILEROOM</text>
+  <text x="290" y="195" fill="#625E57" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" letter-spacing="1">EVERY TICKET ENDS AT A PROOF.</text>
+  <path d="M290 220h730" stroke="#D85A2A" stroke-width="5"/>
+</svg>
