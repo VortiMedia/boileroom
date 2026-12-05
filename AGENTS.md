@@ -6,7 +6,7 @@ Pick one branch:
 
 - **The user wants this installed or tried:** go to [Install](#install).
 - **The user wants this repo changed:** go to [Change the repo](#change-the-repo).
-- **The user wants it pointed at their own tickets:** read [The config file](README.md#the-config-file), write the config with the user, and run `check` before anything else.
+- **The user wants it pointed at their own tickets:** read [The config file](docs/config.md), write the config with the user, and run `check` before anything else.
 
 ## Install
 
